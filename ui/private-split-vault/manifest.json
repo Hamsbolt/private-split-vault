@@ -1,15 +1,23 @@
 {
   "artifactId": "vaultui_private-split-vault_PLACEHOLDER_ULID_FROM_SCAFFOLD",
   "name": "Private Split Vault",
-  "surfaces": ["vault-ui", "launch-config"],
+  "surfaces": [
+    "vault-ui",
+    "launch-config"
+  ],
   "match": {
     "bindings": [
       {
         "chainId": 97,
-        "factoryAddress": "REPLACE_WITH_DEPLOYED_TESTNET_FACTORY",
-        "tokenAddresses": ["0xf8ac72e7adefbce6ff22d9a9238512933e247777"]
+        "factoryAddress": "0x10921bE9CbB47a6C45B0C44CdFB65B29835ECDd8",
+        "tokenAddresses": [
+          "0xf8ac72e7adefbce6ff22d9a9238512933e247777"
+        ]
       }
     ]
   },
-  "i18n": ["en", "zh"]
+  "i18n": [
+    "en",
+    "zh"
+  ]
 }

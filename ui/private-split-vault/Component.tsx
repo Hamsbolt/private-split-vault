@@ -1,6 +1,6 @@
 "use client";
 
-// Private Split Vault — post-launch Tax Info component.
+// Private Split Vault, post-launch Tax Info component.
 // Drop into flap-vault-component-template/src/vaults/private-split-vault/.
 // SDK surface (template src/sdk/types.ts): useFlapSdk(), sdk.context,
 // sdk.i18n.t, sdk.readContract / simulateContract / writeContract /
@@ -129,10 +129,10 @@ export default function Component(_props: VaultComponentProps) {
           <Metric label={t("labels.riskStatus")} value={riskLabel} />
           {stats ? <p className="text-sm leading-6 text-white/70">{stats.description}</p> : null}
           <div className="grid grid-cols-2 gap-3">
-            <Metric label={t("recipients")} value={stats?.recipientCount ?? "—"} />
-            <Metric label={t("totalRevenue")} value={stats?.totalRevenue ?? "—"} />
-            <Metric label={t("commission")} value={stats ? `${stats.commissionBps} bps` : "—"} />
-            <Metric label={t("vested")} value={stats ? `${stats.vestedBps} bps` : "—"} />
+            <Metric label={t("recipients")} value={stats?.recipientCount ?? ", "} />
+            <Metric label={t("totalRevenue")} value={stats?.totalRevenue ?? ", "} />
+            <Metric label={t("commission")} value={stats ? `${stats.commissionBps} bps` : ", "} />
+            <Metric label={t("vested")} value={stats ? `${stats.vestedBps} bps` : ", "} />
           </div>
 
           <label className="block space-y-2">

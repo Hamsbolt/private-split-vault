@@ -1,6 +1,6 @@
 <!doctype html>
 <meta charset="utf-8">
-<title>Deploy PrivateSplitVaultFactory — BNB testnet (chain 97)</title>
+<title>Deploy PrivateSplitVaultFactory, BNB testnet (chain 97)</title>
 <body style="font-family:system-ui;max-width:720px;margin:40px auto;padding:0 16px">
 <h1>Deploy PrivateSplitVaultFactory</h1>
 <p>BNB Chain <b>testnet</b> (chainId 97). Boss signs in MetaMask; no private
@@ -35,7 +35,7 @@ document.getElementById("go").onclick = async () => {
     }
     const chainId = await window.ethereum.request({ method: "eth_chainId" });
     if (chainId !== "0x61") return log("Wrong chain: " + chainId + " (need 0x61 = 97). Aborted.");
-    log("Chain OK (97). Sending deploy transaction — confirm in MetaMask...");
+    log("Chain OK (97). Sending deploy transaction, confirm in MetaMask...");
     const hash = await window.ethereum.request({ method: "eth_sendTransaction",
       params: [{ from: account, data: BYTECODE }] });
     log("Tx: https://testnet.bscscan.com/tx/" + hash);

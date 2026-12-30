@@ -3,8 +3,25 @@
 Vault buat Flap Track di BNB Chain Privacy Hackathon (deadline submit
 15 Jan 2027 23:59 UTC). Idenya sederhana: split revenue ke tim/KOL tanpa
 publish alamat wallet mereka di awal. Detail mekaniknya di bawah, batas
-privasinya juga — yang terakhir itu penting, jangan di-skip. Status (2026-12-30): kontrak + UI sudah di-wire ke file kanonik Flap,
-test hijau, paket deploy testnet siap. Belum deploy ke testnet.
+privasinya juga, yang terakhir itu penting, jangan di-skip. Status (2026-12-30): kontrak + UI sudah di-wire ke file kanonik Flap,
+test hijau, factory sudah terdeploy di BNB Chain testnet (alamat di
+bawah). Preview UI + test launch belum jalan.
+
+## Deployed (BNB Chain testnet, chain 97)
+
+Factory: `0x10921bE9CbB47a6C45B0C44CdFB65B29835ECDd8`
+https://testnet.bscscan.com/address/0x10921bE9CbB47a6C45B0C44CdFB65B29835ECDd8
+
+Deploy tx: https://testnet.bscscan.com/tx/0x9f304bc3c91091989de07cd8a1c0758d1a572e4af8279512190c17e3fbc7ea4a
+(status sukses, gas used 4,384,202, persis estimasi lokalnya, kebetulan
+yang menyenangkan). Dicek ulang read-only setelah deploy:
+`factorySpecVersion()` = "v2.4", `vaultDataSchema()` ngembaliin 5 field
+(commissionReceiver, commissionBps, vestingDuration, commitments,
+shareBps), `isQuoteTokenSupported(address(0))` = true,
+`tokenCreationPolicies()` = vaultBps harus > 0.
+
+Test launch (belum dijalankan, ini langkah demo berikutnya):
+https://flap.sh/launch?vaultfactory=0x10921bE9CbB47a6C45B0C44CdFB65B29835ECDd8&chain=bnb-testnet&lang=en
 
 ---
 
@@ -21,7 +38,7 @@ instantly. This vault instead registers **commitments**:
 claims by calling `claim(salt)` from their own wallet; the contract
 recomputes the commitment from `msg.sender + salt`, so a leaked salt
 cannot redirect funds to anyone else. Vesting (e.g. 30–90 days, linear)
-stops team members taking fees and leaving — the retention problem the
+stops team members taking fees and leaving, the retention problem the
 built-in Split Vault does not solve.
 
 This targets the Flap track's explicit bonus category: **private Vault
@@ -35,7 +52,7 @@ balance-delta accounting, UI/data schemas), product completeness
 
 What is private:
 - Recipient wallet identities before they claim. They never appear in
-  `vaultData`, events, `description()`, or the UI schema — only hashes.
+  `vaultData`, events, `description()`, or the UI schema, only hashes.
 
 What is **not** private (by design, and stated in `description()`):
 - Recipient count, each share size, vesting terms, commission rate and
@@ -44,7 +61,7 @@ What is **not** private (by design, and stated in `description()`):
   on-chain from that moment. This delays doxxing until the recipient
   chooses to claim; it is not anonymity, not a mixer, and does not hide
   fund flows. Total insider share is 100% of net revenue and is public,
-  so buyers can price that in — the vault hides *who*, never *how much*.
+  so buyers can price that in, the vault hides *who*, never *how much*.
 
 Residual risks: a weak/guessable salt lets anyone brute-force which
 address a commitment belongs to (use a random 32-byte salt per
@@ -95,7 +112,7 @@ Source: https://docs.flap.sh/en/flap/v2/developers/bonding-curve/build-on-bondin
   chainId-resolved: after the verbatim swap, local tests need fork/
   impersonation (example repo uses Foundry fork tests, FlapBSCFixture).
 - `factorySpecVersion()`: base default `"v2.2"`, docs require override to
-  `"v2.4"` — our factory already returns `"v2.4"`.
+  `"v2.4"`, our factory already returns `"v2.4"`.
 - Schema structs now match canonical shapes (VaultUISchema.vaultType +
   VaultMethodSchema[], FactoryPolicy target/operator/value/description,
   LaunchValidationDataV1 with enum tokenVersion); base `onBeforeLaunch`
@@ -115,11 +132,11 @@ Source: https://docs.flap.sh/en/flap/v2/developers/bonding-curve/build-on-bondin
 | Portal/VaultPortal/Guardian | Canonical per-chainId resolution; tests impersonate testnet addresses on ganache chainId 97 |
 | Beacon proxy | OpenZeppelin 4.9.6 `UpgradeableBeacon` + `BeaconProxy` + `Initializable` (`_disableInitializers` on impl) |
 | Errors | Literal bilingual `require()` strings (spec rule 004) |
-| Spec checker | `audit_muse_spark.md` — no Critical/High; warnings: commission-formula justification, JS vs Foundry test format |
-| UI | `ui/private-split-vault/` wired: viem commitment hashing, salt generation + save gate, template SDK/UI primitives, en/zh i18n. Manifest factoryAddress/artifactId still placeholders until deploy + scaffold |
+| Spec checker | `audit_muse_spark.md`, no Critical/High; warnings: commission-formula justification, JS vs Foundry test format |
+| UI | `ui/private-split-vault/` wired: viem commitment hashing, salt generation + save gate, template SDK/UI primitives, en/zh i18n. Manifest factoryAddress = deployed testnet factory; artifactId still placeholder until scaffold |
 | Deploy package | `deploy/deploy.html` (MetaMask, owner signs) + `deploy/PrivateSplitVaultFactory.json` (ABI/bytecode). Measured deploy gas 4,384,202; newVault 369,109; receive() wake 126,281 |
 | Preview | Publish in Flap dev group for preview link (public action, owner approval) |
-| `vault:check` template | Lolos 2026-12-30 (`ok: true`, issues kosong) + `tsc --noEmit` bersih, di salinan template lokal dengan binding factory placeholder. Binding asli menunggu alamat factory hasil deploy; `vault:e2e`/package belum jalan. |
+| `vault:check` template | Lolos 2026-12-30 (`ok: true`, issues kosong) + `tsc --noEmit` bersih, di salinan template lokal dengan binding factory placeholder. Binding factory asli sudah masuk manifest; `vault:e2e`/package menyusul. |
 
 ## Run it (local only, no keys, no network chain)
 
@@ -145,25 +162,26 @@ Guardian-only upgrade + lock.
 
 ## Files
 
-- `contracts/PrivateSplitVault.sol` — vault logic (commitments, vesting, claims, commission)
-- `contracts/PrivateSplitVaultFactory.sol` — factory, beacon, schemas, validation
-- `contracts/flap/` — canonical Flap interfaces/bases, verbatim @ 5949cc7
-- `ui/private-split-vault/` — UI template package (5 files) + `ui/README.md`
-- `deploy/` — MetaMask deploy page + factory ABI/bytecode JSON
-- `audit_muse_spark.md` — flap-vault-spec-checker report
-- `PERTANYAAN-GRUP-DEV-FLAP.md` — draft dev-group questions (not sent)
-- `contracts/MockERC20.sol` — test token
-- `test/run-tests.js` — local EVM test suite
-- `scripts/demo.js` — narrated local demo
-- `scripts/lib.js` — compile/deploy helpers
+- `contracts/PrivateSplitVault.sol`, vault logic (commitments, vesting, claims, commission)
+- `contracts/PrivateSplitVaultFactory.sol`, factory, beacon, schemas, validation
+- `contracts/flap/`, canonical Flap interfaces/bases, verbatim @ 5949cc7
+- `ui/private-split-vault/`, UI template package (5 files) + `ui/README.md`
+- `deploy/`, MetaMask deploy page + factory ABI/bytecode JSON
+- `audit_muse_spark.md`, flap-vault-spec-checker report
+- `PERTANYAAN-GRUP-DEV-FLAP.md`, draft dev-group questions (not sent)
+- `contracts/MockERC20.sol`, test token
+- `test/run-tests.js`, local EVM test suite
+- `scripts/demo.js`, narrated local demo
+- `scripts/lib.js`, compile/deploy helpers
 
 ## Remaining work to a submittable entry (each step gated on owner approval)
 
-1. ~~External code intake + canonical swap + spec-checker~~ — done
+1. ~~External code intake + canonical swap + spec-checker~~, done
    phase 3 (approved 2026-12-30).
 2. Ask dev-group questions (`PERTANYAAN-GRUP-DEV-FLAP.md`, draft ready,
-   not sent) — esp. array field types in vaultDataSchema/LaunchConfig.
-3. **Deploy factory to BNB Chain testnet (chain 97)** — exact steps:
+   not sent), esp. array field types in vaultDataSchema/LaunchConfig.
+3. ~~Deploy factory to BNB Chain testnet~~, done 2026-12-30, see
+   Deployed section above. Original steps kept for the record:
    a. Deployer wallet (public): `0x579FADFaB1309412Fc03bd3684840d6DdF3D692C`.
       Never share seed/private key; owner signs every transaction.
    b. Add network: RPC `https://bsc-testnet-dataseed.bnbchain.org`,
@@ -198,12 +216,12 @@ Guardian-only upgrade + lock.
 - Komisi masih bps eksplisit pilihan creator (cap 10%), belum formula
   rekomendasi Flap yang berbasis tax rate. Sudah ditanya di draf grup dev,
   belum dikirim. Kalau Flap maksa formula, ubahnya gampang tapi ekonomi
-  creator berubah — keputusan itu belum diambil.
+  creator berubah, keputusan itu belum diambil.
 - Test masih JS (ethers+ganache), bukan Foundry. Coverage-nya lengkap,
   formatnya saja yang beda dari rule 006.
 - Vesting per-tranche belum ada. Revenue yang masuk setelah vesting
   selesai bisa langsung di-claim. Buat v1 oke, buat produk beneran
   ini yang pertama harus dibenerin.
-- UI lolos vault:check + typecheck, tapi belum pernah jalan di preview
-  host beneran (e2e belum). Hashing-nya standar ABI, tetap saja belum
+- UI lolos vault:check + typecheck, factory testnet sudah terdeploy,
+  tapi preview host beneran belum jalan (e2e/package menyusul). Hashing-nya standar ABI, tetap saja belum
   dibuktikan end-to-end lawan kontrak terdeploy.

@@ -35,7 +35,7 @@ commission formula justification (Rule 001/002) and Foundry test format
 | 009 emergency controls | ✅ PASS (exempt) | BeaconProxy-upgradeable; upgrade/lock authority Guardian-only, beacon owner is the factory contract itself, no non-Guardian admin remains |
 | 010 V3 balance-delta | ✅ PASS | Revenue = `balance - accountedQuote` only; zero-delta wake silent no-op; every outflow (claim, commission) decrements `accountedQuote` in the same tx; claim/claimCommission sync before acting; `vaultQuoteToken()` set once at initialize, never reverts (all tested incl. ERC-20 wake) |
 | vaultUISchema | ✅ PASS | vaultType + description non-empty; claim/claimable/sync/claimCommission with spec fieldTypes (bytes32/address/uint256), approvals arrays initialized, isWriteMethod flags correct (tested) |
-| vaultDataSchema | ✅ PASS | 5 fields matching newVault vaultData ABI order; isArray=false (tested). Note: `bytes32[]`/`uint16[]` array field types — host support confirmed in template launch-config docs (typed arrays); dev-group confirmation drafted |
+| vaultDataSchema | ✅ PASS | 5 fields matching newVault vaultData ABI order; isArray=false (tested). Note: `bytes32[]`/`uint16[]` array field types, host support confirmed in template launch-config docs (typed arrays); dev-group confirmation drafted |
 | newVault guard | ✅ PASS | `msg.sender == _getVaultPortal()` required (tested both ways); predicted taxToken never called |
 
 ## Security review notes

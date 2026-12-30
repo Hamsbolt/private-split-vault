@@ -9,10 +9,10 @@ let failed = 0;
 function check(name, cond, extra = "") {
   if (cond) {
     passed++;
-    console.log(`  PASS ${name}${extra ? " — " + extra : ""}`);
+    console.log(`  PASS ${name}${extra ? ", " + extra : ""}`);
   } else {
     failed++;
-    console.log(`  FAIL ${name}${extra ? " — " + extra : ""}`);
+    console.log(`  FAIL ${name}${extra ? ", " + extra : ""}`);
   }
 }
 async function expectRevert(name, promise) {

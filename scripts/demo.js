@@ -14,7 +14,7 @@ async function main() {
   const saltAlice = ethers.id("alice-secret-salt");
   const saltBob = ethers.id("bob-secret-salt");
 
-  console.log("== Private Split Vault — local demo ==");
+  console.log("== Private Split Vault, local demo ==");
   console.log("Roster (known only to creator + each member): Alice 60%, Bob 40%");
   console.log("On-chain at launch: only keccak256(recipient, salt) hashes + shares.\n");
 
@@ -43,7 +43,7 @@ async function main() {
   console.log(`  net for roster: ${fmt(await vault.totalNetAllocated())}`);
   console.log(`  Alice claimable now (vesting just started): ${fmt(await vault.claimable(aliceAddr, saltAlice))}\n`);
 
-  console.log("45 days pass (50% vested). Alice claims with her salt — this");
+  console.log("45 days pass (50% vested). Alice claims with her salt, this");
   console.log("transaction is the moment her wallet becomes public on-chain:");
   await increaseTime(45 * 24 * 3600);
   const tx = await vault.connect(alice).claim(saltAlice);

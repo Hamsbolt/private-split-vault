@@ -1,10 +1,10 @@
 "use client";
 
-// Private Split Vault — launch-time factory config.
+// Private Split Vault, launch-time factory config.
 // Contract (template docs/launch-config.md): receives
 // VaultLaunchConfigComponentProps; returns structured values keyed by the
 // on-chain vaultDataSchema() field names via onChange. It does NOT
-// ABI-encode and does NOT send/simulate the launch transaction — the Flap
+// ABI-encode and does NOT send/simulate the launch transaction, the Flap
 // host validates, encodes vaultData, and owns Confirm.
 //
 // Privacy-critical: recipient wallets are hashed LOCALLY into
