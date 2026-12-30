@@ -1,0 +1,23 @@
+{
+  "name": "private-split-vault",
+  "version": "1.0.0",
+  "description": "Flap Private Split Vault prototype (local only)",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node test/run-tests.js",
+    "demo": "node scripts/demo.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@openzeppelin/contracts": "4.9.6",
+    "@openzeppelin/contracts-upgradeable": "4.9.6",
+    "ethers": "^6.18.0",
+    "ganache": "^7.9.2",
+    "solc": "^0.8.26"
+  }
+}
