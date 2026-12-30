@@ -43,7 +43,8 @@
     "states.riskLowMedium": "Low-medium risk",
     "states.riskMedium": "Medium risk",
     "states.riskHigh": "High risk",
-    "notices.riskMissing": "This Vault UI must integrate the current contract risk status before delivery. Read riskLevel from host Vault/TaxInfo context and display it prominently."
+    "notices.riskMissing": "This Vault UI must integrate the current contract risk status before delivery. Read riskLevel from host Vault/TaxInfo context and display it prominently.",
+    "launchConfig.labels.commitments": "Commitments"
   },
   "zh": {
     "checkClaimable": "查询可领取金额",
@@ -89,6 +90,7 @@
     "states.riskLowMedium": "中低风险",
     "states.riskMedium": "中等风险",
     "states.riskHigh": "高风险",
-    "notices.riskMissing": "此 Vault UI 在交付前必须接入当前合约风险状态。从宿主 Vault/TaxInfo 上下文读取 riskLevel 并显著展示。"
+    "notices.riskMissing": "此 Vault UI 在交付前必须接入当前合约风险状态。从宿主 Vault/TaxInfo 上下文读取 riskLevel 并显著展示。",
+    "launchConfig.labels.commitments": "承诺哈希"
   }
 }
