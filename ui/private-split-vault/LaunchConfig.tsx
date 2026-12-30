@@ -99,21 +99,19 @@ export default function LaunchConfig({ messages, onChange }: VaultLaunchConfigCo
 
   return (
     <div className="w-full space-y-3" data-flap-launch-config="true">
-      <Card className="overflow-hidden rounded-[14px] border-white/10 bg-gradient-to-b from-[#111821] to-[#080c12]">
-        <CardHeader className="p-4 pb-3 sm:p-5 sm:pb-4">
+      <Card className="overflow-hidden rounded-2xl border-white/10 bg-[#0b0f14]">
+        <div className="h-1 bg-gradient-to-r from-emerald-400 via-teal-400 to-sky-500" />
+        <CardHeader className="p-6 pb-2">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0 space-y-1.5">
               <CardTitle className="text-base sm:text-lg">{m("launchConfig.title")}</CardTitle>
-              <p className="max-w-2xl text-sm leading-6 text-[#7c8899]">
-                {m("launchConfig.description")}
-              </p>
             </div>
             <StatusBadge tone={isValid ? "success" : "warning"}>
               {m(isValid ? "launchConfig.states.ready" : "launchConfig.states.invalid")}
             </StatusBadge>
           </div>
         </CardHeader>
-        <CardContent className="space-y-3 p-4 pt-0 sm:p-5 sm:pt-0">
+        <CardContent className="space-y-5 p-6 pt-2">
           <label className="block space-y-2">
             <span className="text-sm font-medium text-white/70">
               {m("launchConfig.labels.commissionReceiver")}
@@ -152,7 +150,7 @@ export default function LaunchConfig({ messages, onChange }: VaultLaunchConfigCo
           </div>
 
           {rows.map((row, i) => (
-            <div key={i} className="space-y-2 rounded-[10px] border border-white/10 p-3">
+            <div key={i} className="space-y-3 border-t border-white/5 pt-4">
               <label className="block space-y-2">
                 <span className="text-sm font-medium text-white/70">
                   {m("launchConfig.labels.recipient")} #{i + 1}

@@ -1,10 +1,6 @@
 {
-  "artifactId": "vaultui_private-split-vault_PLACEHOLDER_ULID_FROM_SCAFFOLD",
+  "artifactId": "vaultui_private-split-vault_01MB2JS31Q2DXFP68YFSQ01BWZ",
   "name": "Private Split Vault",
-  "surfaces": [
-    "vault-ui",
-    "launch-config"
-  ],
   "match": {
     "bindings": [
       {
@@ -19,5 +15,9 @@
   "i18n": [
     "en",
     "zh"
+  ],
+  "surfaces": [
+    "vault-ui",
+    "launch-config"
   ]
 }

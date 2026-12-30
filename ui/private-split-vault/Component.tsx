@@ -110,12 +110,12 @@ export default function Component(_props: VaultComponentProps) {
 
   return (
     <div className="w-full space-y-3">
-      <Card className="overflow-hidden rounded-[14px] border-white/10 bg-gradient-to-b from-[#111821] to-[#080c12]">
-        <CardHeader className="p-4 pb-3 sm:p-5 sm:pb-4">
+      <Card className="overflow-hidden rounded-2xl border-white/10 bg-[#0b0f14]">
+        <div className="h-1 bg-gradient-to-r from-emerald-400 via-teal-400 to-sky-500" />
+        <CardHeader className="p-6 pb-2">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0 space-y-1.5">
               <CardTitle className="text-base sm:text-lg">{t("title")}</CardTitle>
-              <p className="max-w-2xl text-sm leading-6 text-[#7c8899]">{t("subtitle")}</p>
             </div>
             {stats?.claimsPaused ? (
               <StatusBadge tone="warning">{t("paused")}</StatusBadge>
@@ -124,10 +124,9 @@ export default function Component(_props: VaultComponentProps) {
             )}
           </div>
         </CardHeader>
-        <CardContent className="space-y-3 p-4 pt-0 sm:p-5 sm:pt-0">
+        <CardContent className="space-y-5 p-6 pt-2">
           {riskLevel === null ? <Alert tone="danger">{t("notices.riskMissing")}</Alert> : null}
           <Metric label={t("labels.riskStatus")} value={riskLabel} />
-          {stats ? <p className="text-sm leading-6 text-white/70">{stats.description}</p> : null}
           <div className="grid grid-cols-2 gap-3">
             <Metric label={t("recipients")} value={stats?.recipientCount ?? ", "} />
             <Metric label={t("totalRevenue")} value={stats?.totalRevenue ?? ", "} />

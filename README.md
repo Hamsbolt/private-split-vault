@@ -90,7 +90,10 @@ Source: https://docs.flap.sh/en/flap/v2/developers/bonding-curve/build-on-bondin
   `lockVaultUpgrades()` are Guardian-only. Guardian also holds the
   emergency claim pause. Factory itself is immutable.
 - Commission is capped at 1,000 bps of revenue in code and disclosed in
-  `description()`. (Flap's recommended formula ≈0.06% of traded volume
+  `description()`. Denominator matters here, penyebutnya fee yang masuk
+  vault, bukan volume trading. Contoh kecil: token tax 2%, vault dapat
+  separuh tax, volume 10.000, fee masuk vault 100, komisi cap 10% dari
+  100 itu, jadi 10, alias 0,1% dari volume. Bukan 10% dari volume. (Flap's recommended formula ≈0.06% of traded volume
   should be adopted at integration time once the token tax rate is read
   on-chain; the prototype takes an explicit bps config instead.)
 
